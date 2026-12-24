@@ -16,10 +16,21 @@ This is a Python port of the design of [pi-claude-bridge](https://github.com/eli
 > changed this more than once in 2026 and may again; check the current terms before relying
 > on it. The bridge does not touch Claude Code's credentials or rewrite its requests.
 
+## Requirements
+
+- Python 3.10+
+- [PatchPal](https://github.com/amaiya/patchpal) 1.1.0+
+- [claude-agent-sdk](https://pypi.org/project/claude-agent-sdk/) 0.2.200+. It bundles the
+  Claude Code CLI (about 160 MB), so you don't need a separate Claude Code install.
+- `litellm` and `mcp` (already installed with PatchPal and the SDK)
+- A Claude subscription (Pro, Max or Team) that Claude Code is logged in to
+
+`pip` installs all the Python packages automatically; they are declared in `pyproject.toml`.
+
 ## Install
 
 ```sh
-pip install -e ../patchpal-claude-bridge   # not on PyPI yet; pulls in patchpal and claude-agent-sdk (bundles Claude Code)
+pip install -e ../patchpal-claude-bridge   # not on PyPI yet
 claude auth login                          # sign in with your Claude Pro / Max / Team account
 ```
 
