@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patchpal-claude-bridge"
+dynamic = ["version"]
+description = "PatchPal extension that uses Claude Code (via the Claude Agent SDK) as a model provider, so PatchPal can run on a Claude subscription."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+keywords = ["patchpal", "claude-code", "claude-agent-sdk", "litellm", "agent"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Development Status :: 3 - Alpha",
+]
+dependencies = [
+    "patchpal>=1.1.0",
+    "claude-agent-sdk>=0.2.200",
+    "litellm",
+    "mcp",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff==0.14.13"]
+
+[project.scripts]
+patchpal-claude = "patchpal_claude_bridge.cli:main"
+patchpal-claude-autopilot = "patchpal_claude_bridge.cli:autopilot"
+
+[tool.setuptools.dynamic]
+version = { attr = "patchpal_claude_bridge.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["patchpal_claude_bridge*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: hits the real Claude Code CLI and your Claude account (deselected by default)"]
+addopts = "-m 'not live'"
