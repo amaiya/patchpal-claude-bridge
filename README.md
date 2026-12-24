@@ -20,8 +20,9 @@ This is a Python port of the design of [pi-claude-bridge](https://github.com/eli
 
 - Python 3.10+
 - [PatchPal](https://github.com/amaiya/patchpal) 1.1.0+
-- [claude-agent-sdk](https://pypi.org/project/claude-agent-sdk/) 0.2.200+. It bundles the
-  Claude Code CLI (about 160 MB), so you don't need a separate Claude Code install.
+- [claude-agent-sdk](https://pypi.org/project/claude-agent-sdk/) 0.2.200+. Its wheels bundle
+  Claude Code as a native executable (about 160 MB to download, about 330 MB installed), so
+  you need neither a separate Claude Code install nor Node.js.
 - `litellm` and `mcp` (already installed with PatchPal and the SDK)
 - A Claude subscription (Pro, Max or Team) that Claude Code is logged in to
 
