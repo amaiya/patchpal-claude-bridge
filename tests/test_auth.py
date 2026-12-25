@@ -50,7 +50,7 @@ def test_api_key_login_is_refused_and_refusal_is_sticky(monkeypatch):
 
 def test_not_logged_in(monkeypatch):
     fake_status(monkeypatch, {"loggedIn": False}, [])
-    with pytest.raises(auth.BridgeAuthError, match="claude auth login"):
+    with pytest.raises(auth.BridgeAuthError, match="patchpal-claude-auth login"):
         auth.ensure_subscription_login(child_env())
 
 

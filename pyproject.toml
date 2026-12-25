@@ -28,6 +28,7 @@ dev = ["pytest", "ruff==0.14.13"]
 [project.scripts]
 patchpal-claude = "patchpal_claude_bridge.cli:main"
 patchpal-claude-autopilot = "patchpal_claude_bridge.cli:autopilot"
+patchpal-claude-auth = "patchpal_claude_bridge.cli:auth_cli"
 
 [tool.setuptools.dynamic]
 version = { attr = "patchpal_claude_bridge.__version__" }

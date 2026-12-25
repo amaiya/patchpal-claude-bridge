@@ -32,22 +32,29 @@ This is a Python port of the design of [pi-claude-bridge](https://github.com/eli
 
 ```sh
 pip install -e ../patchpal-claude-bridge   # not on PyPI yet
-claude auth login                          # sign in with your Claude Pro / Max / Team account
+patchpal-claude-auth login                 # sign in with your Claude Pro / Max / Team account
+patchpal-claude-auth status                # optional: check how Claude Code is logged in
 ```
 
-If `claude` isn't on your PATH, use the bundled copy:
-`python -c "import claude_agent_sdk, pathlib; print(pathlib.Path(claude_agent_sdk.__file__).parent / '_bundled' / 'claude')"`.
+`patchpal-claude-auth` runs `claude auth ...` on the Claude Code copy bundled with the SDK,
+so you don't need a separate `claude` command. If Claude Code is already installed and
+logged in with your subscription, you can skip the login step because the login is shared.
 
 ## Usage
 
-Use `patchpal-claude` wherever you would use `patchpal`. It takes the same options:
+Use `patchpal-claude` wherever you would use `patchpal`. It takes the same options, but
+`--model` (or `PATCHPAL_MODEL`) is just the Claude model, with no provider prefix:
 
 ```sh
-patchpal-claude                                       # claude-bridge/<PatchPal's default Claude model>
-patchpal-claude --model claude-bridge/claude-opus-5-5
-patchpal-claude --model claude-bridge/opus            # Claude Code's aliases work too
-patchpal-claude-autopilot --prompt-file PROMPT.md --completion-promise DONE
+patchpal-claude                              # PatchPal's default Claude model
+patchpal-claude --model claude-opus-5-5
+patchpal-claude --model opus                 # Claude Code's aliases work too
+patchpal-claude-autopilot --model sonnet --prompt-file PROMPT.md --completion-promise DONE
 ```
+
+Any other model is an error. In particular `--model anthropic/claude-opus-5-5` is rejected:
+it would make PatchPal call the Anthropic API with your `ANTHROPIC_API_KEY` (billed per
+token) instead of going through the bridge and your subscription.
 
 From Python:
 
@@ -95,7 +102,8 @@ disturb a live conversation.
 - **Subscription only, by default.** Before the first session the bridge runs
   `claude auth status`. It refuses to start if Claude Code is logged in with an API key or
   a Console account (per-token billing), or through Bedrock or Vertex. Set
-  `PATCHPAL_CLAUDE_BRIDGE_ALLOW_API_BILLING=true` to allow that.
+  `PATCHPAL_CLAUDE_BRIDGE_ALLOW_API_BILLING=true` to allow that. `patchpal-claude-auth status`
+  shows the same result.
 - **Your exported keys stay out.** `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`,
   `ANTHROPIC_BASE_URL` and the Bedrock/Vertex/Foundry switches are removed from Claude
   Code's environment. Claude Code prefers an exported API key over its login, so without
