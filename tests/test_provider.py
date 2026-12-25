@@ -145,6 +145,30 @@ def test_parallel_tool_calls_pair_by_id(bridge):
     assert results[a.id].content[0].text == "AAA" and results[b.id].content[0].text == "BBB"
 
 
+@pytest.mark.parametrize("stream", [True, False])
+def test_tools_started_mid_message_return_every_call_with_arguments(bridge, stream):
+    # Claude Code runs a tool as soon as its block stops, while later blocks still stream;
+    # the turn must not end before all of them (and their arguments) have arrived.
+    handler, registry = bridge
+    a, b, c = (Tool("read_file", {"path": p}) for p in "abc")
+    registry.script = lambda blocks, turn: [
+        Step(text="Reading.", tools=[a, b, c], eager_tools=True),
+        Step(text="done"),
+    ]
+    messages = [SYSTEM, {"role": "user", "content": "read all"}]
+    _, calls, finish, _ = call(messages, stream=stream)
+    assert finish == "tool_calls"
+    assert [(x["id"], json.loads(x["arguments"])) for x in calls] == [
+        (a.id, {"path": "a"}),
+        (b.id, {"path": "b"}),
+        (c.id, {"path": "c"}),
+    ]
+    messages += [assistant("Reading.", calls)] + [tool_result(x, x["id"]) for x in calls]
+    text, _, _, _ = call(messages, stream=stream)
+    assert text == "done"
+    assert len(registry.clients) == 1
+
+
 def test_image_result_and_trailing_user_message_reach_claude(bridge):
     handler, registry = bridge
     shot = Tool("read_file", {"path": "shot.png"})

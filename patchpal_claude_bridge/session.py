@@ -429,10 +429,14 @@ class BridgeSession:
                 self.state = "closed"
                 raise BridgeError(f"Claude Code exited unexpectedly.{self._stderr_hint()}")
             if kind == "dispatched":
-                # Claude Code only runs tools once their message is complete, so a dispatch
-                # also ends the turn if message_stop has not been read yet.
-                pending = tool_blocks() or fallback_tools
-                if pending and any(b["id"] == payload for b in pending):
+                # Claude Code starts each tool as soon as its block stops streaming, while
+                # later blocks (and their arguments) may still be on the way. A dispatch only
+                # ends the turn once message_delta has reported stop_reason "tool_use", which
+                # comes after every content block; otherwise wait for the rest of the message.
+                # (Non-streaming fallback blocks arrive complete, so they need no such wait.)
+                pending = tool_blocks() if stop_reason == "tool_use" else []
+                pending = pending or fallback_tools
+                if any(b["id"] == payload for b in pending):
                     yield from self._end_with_tools(pending, usage)
                     return
                 continue

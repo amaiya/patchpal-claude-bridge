@@ -44,6 +44,8 @@ class Step:
     overage: bool = False  # emit a rate_limit_event reporting extra usage
     result_error: str | None = None  # finish the turn with an error result
     hang: bool = False  # stall mid-reply (after the text) until interrupted
+    eager_tools: bool = False  # like Claude Code's streaming tool execution: start each
+    # tool as soon as its block stops, while later blocks are still streaming
 
 
 Script = Callable[[list[dict], int], list[Step]]
@@ -159,6 +161,9 @@ class FakeClient:
     async def _emit(self, message: Any) -> None:
         await self._out.put(message)
 
+    async def _call_tool(self, tool: Tool) -> None:
+        self.tool_results[tool.id] = await self.mcp.call(tool.name, tool.id, tool.arguments)
+
     async def _play(self, steps: list[Step]) -> None:
         last_text = ""
         for step in steps:
@@ -204,6 +209,7 @@ class FakeClient:
                 index += 1
             if step.hang:
                 await asyncio.Event().wait()  # until interrupt() cancels this task
+            eager: list[asyncio.Task] = []
             for tool in step.tools:
                 import json
 
@@ -233,6 +239,9 @@ class FakeClient:
                         )
                     )
                 await self._emit(_event({"type": "content_block_stop", "index": index}))
+                if step.eager_tools:
+                    eager.append(asyncio.ensure_future(self._call_tool(tool)))
+                    await asyncio.sleep(0.05)  # let the call reach the bridge mid-message
                 content.append(
                     ToolUseBlock(
                         id=tool.id, name=f"mcp__patchpal__{tool.name}", input=tool.arguments
@@ -278,9 +287,11 @@ class FakeClient:
                     )
                 )
                 return
+            if eager:
+                await asyncio.gather(*eager)
+                continue
             for tool in step.tools:  # Claude Code runs (non-read-only) MCP tools one at a time
-                result = await self.mcp.call(tool.name, tool.id, tool.arguments)
-                self.tool_results[tool.id] = result
+                await self._call_tool(tool)
         await self._emit(
             ResultMessage(
                 subtype="success",
