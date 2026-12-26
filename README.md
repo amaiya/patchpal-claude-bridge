@@ -154,17 +154,6 @@ All optional, read from the environment:
   seconds. The `claude auth status` check also takes a few seconds, once per process.
 - Not shown: thinking text. Claude Code keeps thinking in its own session.
 
-## Why not just use Claude Code?
-
-- **One agent for every model.** Keep PatchPal's tools, permissions and audit log whether
-  you run Claude on your subscription, other API models or local ones.
-- **Scriptable.** `create_agent(...)` / `agent.run(...)` give you a coding agent in plain Python
-  you can read and extend, billed to your subscription.
-- **Open and easy to extend.** The agent loop, tools, prompts and permissions are PatchPal's
-  open Python code, and Claude Code is only the model backend. A custom tool is a plain Python
-  function with type hints and a docstring dropped into `.patchpal/tools/`; Claude can call it
-  the next time you start `patchpal-claude`.
-
 ## Development
 
 ```sh
