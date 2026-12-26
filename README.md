@@ -31,7 +31,7 @@ This is a Python port of the design of [pi-claude-bridge](https://github.com/eli
 ## Install
 
 ```sh
-pip install -e ../patchpal-claude-bridge   # clone repo and run this to install
+pip install patchpal-claude-bridge
 patchpal-claude-auth login                 # sign in with your Claude Pro / Max / Team account
 patchpal-claude-auth status                # optional: check how Claude Code is logged in
 ```

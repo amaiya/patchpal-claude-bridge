@@ -1,8 +1,14 @@
-# Changelog
+# Changes
 
-## 0.1.0 (unreleased)
+Most recent releases are shown at the top. Each release shows:
 
-new:
+- **New**: New classes, methods, functions, etc
+- **Changed**: Additional parameters, changes to inputs or outputs, etc
+- **Fixed**: Bug fixes that don't change documented behaviour
+
+## 0.1.0 (2026-12-25)
+
+### new:
 - First release. Use Claude models in PatchPal through Claude Code and your Claude subscription:
   `patchpal-claude`, `patchpal-claude-autopilot`, or `patchpal_claude_bridge.register()` plus
   `claude-bridge/<model>` from Python.
@@ -20,3 +26,17 @@ new:
   the whole conversation without the prompt cache.
 - Refuses to run on per-token logins (API key, Console, Bedrock, Vertex) and keeps exported
   `ANTHROPIC_*` variables away from Claude Code; stops when a turn is billed as extra usage.
+
+### changed:
+- N/A
+
+### fixed:
+- N/A
+
+
+# Changelog
+
+## 0.1.0 (2026-12-25)
+
+new:
+

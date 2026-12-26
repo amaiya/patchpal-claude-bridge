@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,13 +7,18 @@ name = "patchpal-claude-bridge"
 dynamic = ["version"]
 description = "PatchPal extension that uses Claude Code (via the Claude Agent SDK) as a model provider, so PatchPal can run on a Claude subscription."
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Arun S. Maiya" }]
 requires-python = ">=3.10"
 keywords = ["patchpal", "claude-code", "claude-agent-sdk", "litellm", "agent"]
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "Operating System :: OS Independent",
     "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development",
 ]
 dependencies = [
     "patchpal>=1.1.0",
@@ -21,6 +26,12 @@ dependencies = [
     "litellm",
     "mcp",
 ]
+
+[project.urls]
+Homepage = "https://github.com/amaiya/patchpal-claude-bridge"
+Repository = "https://github.com/amaiya/patchpal-claude-bridge"
+Issues = "https://github.com/amaiya/patchpal-claude-bridge/issues"
+Changelog = "https://github.com/amaiya/patchpal-claude-bridge/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff==0.14.13"]
