@@ -16,17 +16,6 @@ This is a Python port of the design of [pi-claude-bridge](https://github.com/eli
 > changed this more than once in 2026 and may again; check the current terms before relying
 > on it. The bridge does not touch Claude Code's credentials or rewrite its requests.
 
-## Why not just use Claude Code?
-
-- **One agent for every model.** Keep PatchPal's tools, permissions and audit log whether
-  you run Claude on your subscription, other API models or local ones.
-- **Scriptable.** `create_agent(...)` / `agent.run(...)` give you a coding agent in plain Python
-  you can read and extend, billed to your subscription.
-- **Open and easy to extend.** The agent loop, tools, prompts and permissions are PatchPal's
-  open Python code, and Claude Code is only the model backend. A custom tool is a plain Python
-  function with type hints and a docstring dropped into `.patchpal/tools/`; Claude can call it
-  the next time you start `patchpal-claude`.
-
 ## Requirements
 
 - Python 3.10+
@@ -164,6 +153,17 @@ All optional, read from the environment:
 - **One Claude Code process per conversation**, started on first use, which takes a few
   seconds. The `claude auth status` check also takes a few seconds, once per process.
 - Not shown: thinking text. Claude Code keeps thinking in its own session.
+
+## Why not just use Claude Code?
+
+- **One agent for every model.** Keep PatchPal's tools, permissions and audit log whether
+  you run Claude on your subscription, other API models or local ones.
+- **Scriptable.** `create_agent(...)` / `agent.run(...)` give you a coding agent in plain Python
+  you can read and extend, billed to your subscription.
+- **Open and easy to extend.** The agent loop, tools, prompts and permissions are PatchPal's
+  open Python code, and Claude Code is only the model backend. A custom tool is a plain Python
+  function with type hints and a docstring dropped into `.patchpal/tools/`; Claude can call it
+  the next time you start `patchpal-claude`.
 
 ## Development
 
